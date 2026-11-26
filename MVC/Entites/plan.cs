@@ -7,7 +7,7 @@
         public int DurationDays { get; set; }
         public decimal Price { get; set; }
         public bool IsActive { get; set; }
-        public ICollection<MemeberShip> PlanSubscriptions { get; set; } = null!;
+        public ICollection<MemberShip> PlanSubscriptions { get; set; } = null!;
     }
 }
 

@@ -3,6 +3,6 @@
     public class Member :GymUser
     {
         public string? photo { get; set; }
-        public ICollection<MemeberShip> MemeberShip { get; set; } = new List<MemeberShip>();
+        public ICollection<MemberShip> MemeberShip { get; set; } = new List<MemberShip>();
     }
 }

@@ -3,7 +3,7 @@ using System.Numerics;
 
 namespace MVC.Entites
 {
-    public class MemeberShip : BaseEntity
+    public class MemberShip : BaseEntity
     {
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }

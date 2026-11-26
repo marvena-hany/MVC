@@ -4,9 +4,9 @@ using MVC.Entites;
 
 namespace MVC.Configurations
 {
-    public class MemberShipConfiguration : IEntityTypeConfiguration<MemeberShip>
+    public class MemberShipConfiguration : IEntityTypeConfiguration<MemberShip>
     {
-        public void Configure(EntityTypeBuilder<MemeberShip> builder)
+        public void Configure(EntityTypeBuilder<MemberShip> builder)
         {
             builder.HasKey(m => m.Id);
 
