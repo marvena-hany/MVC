@@ -1,20 +1,24 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MVC.Contexts;
+using MVC.Repositories.Interfaces;
 
 namespace MVC.Controllers
 {
     public class planController : Controller
     {
-        private GymDbContext dbContext = new();
-        public IActionResult IndexTest()
+       private readonly IPlanRepository _PlanRepository;
+        public planController(IPlanRepository planRepository)
         {
-            return View();
+            planRepository = planRepository;
         }
+                
+      
         public async Task<IActionResult>Index()
-        { 
-         var plans =await dbContext.Plans.ToListAsync();
-            return View(plans);
+        {
+            //var plans =await dbContext.Plans.ToListAsync();
+            // return View(plans);
+            return View();
         }
     }
 }

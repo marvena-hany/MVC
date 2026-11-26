@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using MVC.Contexts;
+using MVC.Repositories.Classes;
+using MVC.Repositories.Interfaces;
+
 namespace MVC
 {
     public class Program
@@ -8,6 +13,18 @@ namespace MVC
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            #region Services
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                // options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
+                //options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnection"]);
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            #endregion
+
+
 
             var app = builder.Build();
 
