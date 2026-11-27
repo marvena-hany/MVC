@@ -7,7 +7,7 @@
         </div>
     </div>
 
-    <form class="card-r form-card">
+<form  asp-action="Edit" method="post"class="card-r form-card">
         <div asp-validation-summary="ModelOnly" class="form-alert"></div>
 
         <div class="form-section">
@@ -28,7 +28,7 @@
                 <div class="field">
                     <label asp-for="DurationDays"></label>
                     <div class="input-group-r">
-                        <input type="number" min="1" max="365" class="input-r" />
+                    <input asp-for="DurationDays" type="number" min="1" max="365" class="input-r" />
                         <span class="addon">days</span>
                     </div>
                 <span asp-validation-for="DurationDays" class="field-error"></span>
