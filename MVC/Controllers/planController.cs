@@ -73,7 +73,7 @@ namespace MVC.Controllers
             var plan = await _planRepository.GetPlanByIdAsync(id, ct);
             if (plan is null || !plan.IsActive)
             {
-                TempData["ErrorMessage"] = "This Plan Can not Be Edited";
+                TempData["ErrorMessage"] = "This plan  Can not be Edited";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -81,7 +81,7 @@ namespace MVC.Controllers
             await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
             if (HasCurrentMembershipsAsync)
             {
-                TempData["ErrorMessage"] = "This Plan Can not Be Edited";
+                TempData["ErrorMessage"] = "This plan  Can not be Edited";
                 return RedirectToAction(nameof(Index));
             }
             //Modification
