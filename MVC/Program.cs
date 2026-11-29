@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using MVC.Contexts;
 using MVC.Repositories.Classes;
 using MVC.Repositories.Interfaces;
+using MVC.Services.Classess;
+using MVC.Services.Interfaces;
 
 namespace MVC
 {
@@ -11,25 +13,25 @@ namespace MVC
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+           
             builder.Services.AddControllersWithViews();
 
             #region Services
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
-                // options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
-                //options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnection"]);
+                
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
             #endregion
 
 
 
            var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+          
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
