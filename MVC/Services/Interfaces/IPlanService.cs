@@ -1,4 +1,4 @@
-﻿using MVC.ViewModels;
+﻿using MVC.ViewModels.Plans;
 
 namespace MVC.Services.Interfaces
 {

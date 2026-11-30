@@ -25,11 +25,17 @@ namespace MVC
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MapppingProfile());
+            });
             #endregion
 
 
 
-           var app = builder.Build();
+            var app = builder.Build();
 
           
             if (!app.Environment.IsDevelopment())

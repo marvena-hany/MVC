@@ -1,7 +1,7 @@
 ﻿using MVC.Repositories.Classes;
 using MVC.Repositories.Interfaces;
 using MVC.Services.Interfaces;
-using MVC.ViewModels;
+using MVC.ViewModels.Plans;
 
 namespace MVC.Services.Classess
 {

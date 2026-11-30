@@ -1,4 +1,5 @@
 ﻿using MVC.Entites;
+using MVC.Repositories.Interfaces;
 using System.Linq.Expressions;
 
 namespace MVC.Repositories.Interfaces

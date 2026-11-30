@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using MVC.Contexts;
 using MVC.Repositories.Interfaces;
 using MVC.Services.Interfaces;
-using MVC.ViewModels;
+using MVC.ViewModels.Plans;
 
 namespace MVC.Controllers
 {
