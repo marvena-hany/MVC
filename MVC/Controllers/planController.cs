@@ -10,14 +10,10 @@ namespace MVC.Controllers
     public class planController : Controller
     {
         private readonly IPlanService _planService;
-
         public planController(IPlanService planService)
         {
-           
             _planService = planService;
         }
-                
-      
         public async Task<IActionResult>Index()
         {
            var plans = await _planService.GetAllPlansAsync();
@@ -58,5 +54,19 @@ namespace MVC.Controllers
         }
         #endregion
         #endregion
+
+        public async Task<IActionResult> ToggleStatus(int id, CancellationToken ct)
+        {
+            var result = await _planService.ToggleActivationAsync(id, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Plan Status Changed";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed To Change Plan Status";
+            }
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

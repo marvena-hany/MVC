@@ -46,6 +46,19 @@ namespace MVC.Services.Classess
                 Price = plan.Price
             };
         }
+
+        public async Task<bool> ToggleActivationAsync(int planid, CancellationToken ct = default)
+        {
+            var plan = await _planRepository.GetPlanByIdAsync(planid, ct);
+            if (plan is null || (plan.IsActive && await HasCurrentMembershipsAsync(planid, ct)))
+                return false;
+
+            plan.IsActive = !plan.IsActive;
+            plan.UpdatedAt = DateTime.Now;
+            return await _planRepository.UpdateAsync(ct) > 0;
+
+        }
+
         public async Task<bool> UpdatePlanAsync(int id, UpdateViewModel model, CancellationToken ct = default)
         {
             var plan = await _planRepository.GetPlanByIdAsync(id, ct);
