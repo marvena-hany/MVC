@@ -13,11 +13,13 @@ namespace MVC.Services.Classess
     {
         private readonly IMemberRepository _memberRepository;
         private readonly IMapper _mapper;
+        private readonly IMembershipRepository _membershipRepository;
 
-        public MemberService(IMemberRepository memberRepository,IMapper mapper)
+        public MemberService(IMemberRepository memberRepository,IMapper mapper,IMembershipRepository membershipRepository)
         {
             _memberRepository = memberRepository;
           _mapper = mapper;
+            _membershipRepository = membershipRepository;
         }
 
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
@@ -60,6 +62,15 @@ namespace MVC.Services.Classess
             return member is null ? null : _mapper.Map<UpdateMemberViewModel>(member);
             
         }
+        public async Task<bool> DeleteMemberAsync(int memberId, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, tracking: true, ct: ct);
+            if (member is null) return false;
+            var now = DateTime.UtcNow;
+            if (await _membershipRepository.AnyAsync(m => m.MemberId == memberId && m.EndDate > now, ct))
+                return false;
+            return await _memberRepository.DeleteAsync(member, ct) > 0;
+        }
 
         public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default)
         {
@@ -70,5 +81,7 @@ namespace MVC.Services.Classess
             _mapper.Map(model, member);
             return await _memberRepository.UpdateAsync(ct) > 0;
         }
+
+        
     }
 }

@@ -24,6 +24,13 @@ namespace MVC.Repositories.Classes
         public Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
         => _dbContext.Members.AsNoTracking().AnyAsync(predicate, ct);
 
+        public async Task<int> DeleteAsync(Member entity, CancellationToken ct = default)
+        {
+            _dbContext.Members.Remove(entity);
+            return await SaveAsync(ct);
+
+        }
+
         public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
         {
             IQueryable<Member> query = tracking ? _dbContext.Members : _dbContext.Members.AsNoTracking();
