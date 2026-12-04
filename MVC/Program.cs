@@ -1,9 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using MVC.Contexts;
+using MVC.Profiles;
 using MVC.Repositories.Classes;
 using MVC.Repositories.Interfaces;
 using MVC.Services.Classess;
 using MVC.Services.Interfaces;
+using MVC.Profiles;
 
 namespace MVC
 {
@@ -27,10 +29,7 @@ namespace MVC
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
-            builder.Services.AddAutoMapper(config =>
-            {
-                config.AddProfile(new MapppingProfile());
-            });
+            builder.Services.AddAutoMapper(config => { config.AddProfile<MappingProfile>(); });
             #endregion
 
 

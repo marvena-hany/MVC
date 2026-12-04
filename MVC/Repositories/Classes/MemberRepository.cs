@@ -29,12 +29,7 @@ namespace MVC.Repositories.Classes
             return await _dbContext.Members.AsNoTracking().ToListAsync(ct);
         }
 
-        public Task<Member?> GetMemberWithCurrentOrUpcomingMembershipAsync(int id, DateTime now, CancellationToken ct = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public async Task<Member?> GetMemberWithCurrentOrUpcomingMembershipsAsync(int id, DateTime now, CancellationToken ct)
+        public async Task<Member?> GetMemberWithCurrentOrUpcomingMembershipAsync(int id, DateTime now, CancellationToken ct)
      => await _dbContext.Members.AsNoTracking()
          .Include(m => m.MemberShip
          .Where(mp => mp.EndDate > now)
