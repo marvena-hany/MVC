@@ -12,7 +12,7 @@ namespace MVC.Controllers
         {
             _memberService = memberService;
         }
-        public async Task< IActionResult> Index(CancellationToken ct)
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
             var Members = await _memberService.GetMembersAsync(ct);
             return View(Members);
@@ -42,6 +42,32 @@ namespace MVC.Controllers
             }
             TempData["SuccessMessage"] = "Member Created Successfully";
             return RedirectToAction(nameof(Index));
+        }
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id, CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberTOUpdateAsync(id, ct);
+            if (member is null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, UpdateMemberViewModel model, CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(model);
+            var result = await _memberService.UpdateMemberAsync(id, model, ct);
+            if (!result)
+            {
+                ModelState.AddModelError(string.Empty, "No Changes Were Saved");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member Updated Successfully";
+            return RedirectToAction(nameof(Details), new { id });
+
         }
     }
 }

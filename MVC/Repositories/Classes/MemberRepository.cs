@@ -24,6 +24,12 @@ namespace MVC.Repositories.Classes
         public Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
         => _dbContext.Members.AsNoTracking().AnyAsync(predicate, ct);
 
+        public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
+        {
+            IQueryable<Member> query = tracking ? _dbContext.Members : _dbContext.Members.AsNoTracking();
+            return await query.FirstOrDefaultAsync(predicate, ct);
+        }
+
         public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
         {
             return await _dbContext.Members.AsNoTracking().ToListAsync(ct);
@@ -37,6 +43,11 @@ namespace MVC.Repositories.Classes
          .Take(1))
          .ThenInclude(mp => mp.Plan)
          .FirstOrDefaultAsync(m => m.Id == id, ct);
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            return await SaveAsync(ct);
+        }
         #region Helper Methods
         private async Task<int> SaveAsync(CancellationToken ct)
         {

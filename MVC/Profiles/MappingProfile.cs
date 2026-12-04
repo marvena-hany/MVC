@@ -33,6 +33,21 @@ namespace MVC.Profiles
                     Street = s.Street,
                     City = s.City
                 }));
+            CreateMap<Member, UpdateMemberViewModel>()
+                .ForMember(d=>d.BuildingNumber,o=>o.MapFrom(s=>s.Address.BuildingNumber))
+                .ForMember(d=>d.Street,o=>o.MapFrom(s=>s.Address.Street))
+                .ForMember(d=>d.City,o=>o.MapFrom(s=>s.Address.City));
+
+            // From UpdateMemberViewModel To Member
+            CreateMap<UpdateMemberViewModel, Member>()
+                .ForMember(d=>d.Name, o=>o.Ignore())
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address.BuildingNumber = src.BuildingNumber;
+                    dest.Address.Street = src.Street;
+                    dest.Address.City = src.City;
+                    dest.UpdatedAt = DateTime.Now;
+                });
         }
     }
 }

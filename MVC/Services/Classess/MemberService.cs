@@ -24,10 +24,8 @@ namespace MVC.Services.Classess
         {
             var isOldEnough = model.DateOfBirth <= DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-16));
             if (!isOldEnough) return false;
-
             if (await _memberRepository.AnyAsync(m => m.Email == model.Email, ct)) return false;
             if (await _memberRepository.AnyAsync(m => m.Phone == model.Phone, ct)) return false;
-
             var member = _mapper.Map<Member>(model);
             var result = await _memberRepository.AddAsync(member, ct) > 0;
             return result;
@@ -56,12 +54,21 @@ namespace MVC.Services.Classess
             return viewmodel;
         }
 
-       
+        public async Task<UpdateMemberViewModel?> GetMemberTOUpdateAsync(int memberId, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, ct: ct);
+            return member is null ? null : _mapper.Map<UpdateMemberViewModel>(member);
+            
+        }
 
-
-
-
-
-
+        public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default)
+        {
+           var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id, tracking: true, ct: ct);
+            if (member is null) return false;
+            if (await _memberRepository.AnyAsync(m => m.Email == model.Email && m.Id != id, ct)) return false;
+            if (await _memberRepository.AnyAsync(m => m.Phone == model.Phone && m.Id != id, ct)) return false;
+            _mapper.Map(model, member);
+            return await _memberRepository.UpdateAsync(ct) > 0;
+        }
     }
 }
