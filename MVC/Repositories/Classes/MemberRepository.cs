@@ -2,6 +2,7 @@
 using MVC.Contexts;
 using MVC.Entites;
 using MVC.Repositories.Interfaces;
+using System.Linq.Expressions;
 
 namespace MVC.Repositories.Classes
 {
@@ -14,10 +15,14 @@ namespace MVC.Repositories.Classes
             _dbContext = dbContext;
         }
 
-        public Task<int> AddAsync(Member entity, CancellationToken ct = default)
+        public async Task<int> AddAsync(Member entity, CancellationToken ct = default)
         {
-            throw new NotImplementedException();
+            _dbContext.Members.Add(entity);
+            return await SaveAsync(ct);
         }
+
+        public Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
+        => _dbContext.Members.AsNoTracking().AnyAsync(predicate, ct);
 
         public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
         {
@@ -37,5 +42,18 @@ namespace MVC.Repositories.Classes
          .Take(1))
          .ThenInclude(mp => mp.Plan)
          .FirstOrDefaultAsync(m => m.Id == id, ct);
+        #region Helper Methods
+        private async Task<int> SaveAsync(CancellationToken ct)
+        {
+            try
+            {
+                return await _dbContext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                return 0;
+            }
+        }
+        #endregion
     }
 }

@@ -24,6 +24,15 @@ namespace MVC.Profiles
       .ForMember(d => d.MembershipStartDate, o => o.MapFrom(s => s.MemberShip.Any()
           ? s.MemberShip.First().StartDate.ToShortDateString() : null))
       .ForMember(d => d.MembershipStatus, o => o.Ignore());
+
+            // From CreateMemberViewModel To Member
+            CreateMap<CreateMemberViewModel, Member>()
+                .ForMember(d => d.Address, o => o.MapFrom(s => new Address
+                {
+                    BuildingNumber = s.BuildingNumber,
+                    Street = s.Street,
+                    City = s.City
+                }));
         }
     }
 }

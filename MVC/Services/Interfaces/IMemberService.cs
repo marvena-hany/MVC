@@ -7,5 +7,6 @@ namespace MVC.Services.Interfaces
     {
         Task<IEnumerable<MemberViewModel>> GetMembersAsync(CancellationToken ct = default);
         Task<MemberDeatilsViewModel?> GetMemberDeatilsViewAsync(int memberId, CancellationToken ct = default);
+        Task<bool>CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default);
     }
 }

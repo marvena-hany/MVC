@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MVC.Services.Interfaces;
+using MVC.ViewModels.Members;
 
 namespace MVC.Controllers
 {
@@ -24,8 +25,23 @@ namespace MVC.Controllers
                 TempData["ErrorMessage"] = "Member Not Found";
                 return RedirectToAction(nameof(Index));
             }
-
             return View(member);
+        }
+        [HttpGet]
+        public IActionResult Create() => View();
+
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateMemberViewModel model, CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(model);
+            var result = await _memberService.CreateMemberAsync(model, ct);
+            if (!result)
+            {
+                ModelState.AddModelError(string.Empty, "A Member With this Email or Phone Exists Or Is Not Old Enough");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member Created Successfully";
+            return RedirectToAction(nameof(Index));
         }
     }
 }
