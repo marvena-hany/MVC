@@ -26,16 +26,11 @@ namespace MVC.Repositories.Classes
             return await query.OrderBy(m => m.StartDate).ToListAsync(ct);
         }
 
-        public async Task<DateTime> GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct = default)
+        public async Task<DateTime?> GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct = default)
         {
             return await _dbContext.MemberShips
                 .Where(m => m.MemberId == memberId && m.EndDate > now)
                 .MaxAsync(m => (DateTime?)m.EndDate, ct) ?? now;
-        }
-
-        Task<DateTime?> IMembershipRepository.GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct)
-        {
-            throw new NotImplementedException();
         }
     }
 }

@@ -28,6 +28,26 @@ namespace MVC.Services.Classess
             return _mapper.Map<IEnumerable<MembershipViewModel>>(memberships);
         }
 
+        async Task<bool> IMemberShipService.cancelMembershipAsync(int membershipId, CancellationToken ct)
+        {
+            var now = DateTime.Now;
+            var membership = await _membershipRepository.FirstOrDefaultAsync(m => m.Id == membershipId && m.EndDate > now, tracking: true, ct:ct);
+            if (membership is null) return false;
+
+            int affected;
+            if (membership.StartDate > now)
+            {
+                affected = await _membershipRepository.DeleteAsync(membership, ct);
+            }
+            else
+            {
+                membership.EndDate = now;
+                membership.UpdatedAt = now;
+                affected = await _membershipRepository.UpdateAsync(ct);
+            }
+
+            return affected > 0;
+        }
         async Task<bool> IMemberShipService.CreateMemberShipAsync(CreateMemberShipViewModel model, CancellationToken ct)
         {
             if (!await _memberRepository.AnyAsync(m => m.Id == model.MemberId, ct)) return false;
