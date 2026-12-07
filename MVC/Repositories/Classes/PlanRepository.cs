@@ -2,6 +2,7 @@
 using MVC.Contexts;
 using MVC.Entites;
 using MVC.Repositories.Interfaces;
+using System.Linq.Expressions;
 using System.Numerics;
 
 namespace MVC.Repositories.Classes
@@ -15,7 +16,7 @@ namespace MVC.Repositories.Classes
            _dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<plan>> GetAllAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<plan>> GetAllAsync(Expression<Func<plan, bool>>? predicate = null , CancellationToken ct = default)
         {
             return await _dbContext.Plans.AsNoTracking().ToListAsync();
         }

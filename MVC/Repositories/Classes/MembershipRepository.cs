@@ -33,6 +33,9 @@ namespace MVC.Repositories.Classes
                 .MaxAsync(m => (DateTime?)m.EndDate, ct) ?? now;
         }
 
-
+        Task<DateTime?> IMembershipRepository.GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
