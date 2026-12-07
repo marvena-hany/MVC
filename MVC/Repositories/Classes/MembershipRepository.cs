@@ -6,10 +6,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MVC.Repositories.Classes
 {
-    public class MembershipRepository : IMembershipRepository
+    public class MembershipRepository : GenericRepository<MemberShip>, IMembershipRepository
     {
         private readonly GymDbContext _dbContext;
-        public MembershipRepository(GymDbContext dbContext)
+        public MembershipRepository(GymDbContext dbContext):base(dbContext)
         {
             _dbContext = dbContext;
         }
