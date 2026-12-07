@@ -6,6 +6,7 @@ namespace MVC.Repositories.Interfaces
 {
     public interface IMembershipRepository:IGenericRepository<MemberShip>
     {
-        Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default);
+        Task<List<MemberShip>> GetAllMembershipsWithMembrAndPlanAsync(Expression<Func<MemberShip, bool>>? predicate = null, CancellationToken ct = default);
+        Task<DateTime> GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct = default);
     }
 }

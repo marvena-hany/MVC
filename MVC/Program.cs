@@ -30,6 +30,7 @@ namespace MVC
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddAutoMapper(config => { config.AddProfile<MappingProfile>(); });
             #endregion
 

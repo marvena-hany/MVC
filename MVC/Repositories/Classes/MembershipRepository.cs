@@ -13,9 +13,26 @@ namespace MVC.Repositories.Classes
         {
             _dbContext = dbContext;
         }
-        public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default)
+
+        public async Task<List<MemberShip>> GetAllMembershipsWithMembrAndPlanAsync(Expression<Func<MemberShip, bool>>? predicate = null, CancellationToken ct = default)
         {
-            return await _dbContext.MemberShips.AnyAsync(predicate, ct);
+            IQueryable<MemberShip> query = _dbContext.MemberShips.AsNoTracking()
+        .Include(m => m.Plan)
+        .Include(m => m.Member);
+
+            if (predicate is not null)
+                query = query.Where(predicate);
+
+            return await query.OrderBy(m => m.StartDate).ToListAsync(ct);
         }
+
+        public async Task<DateTime> GetLatestEndDateAsync(int memberId, DateTime now, CancellationToken ct = default)
+        {
+            return await _dbContext.MemberShips
+                .Where(m => m.MemberId == memberId && m.EndDate > now)
+                .MaxAsync(m => (DateTime?)m.EndDate, ct) ?? now;
+        }
+
+
     }
 }

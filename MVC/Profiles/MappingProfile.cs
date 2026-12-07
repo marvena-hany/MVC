@@ -2,6 +2,7 @@
 using MVC.Entites;
 using MVC.ViewModels;
 using MVC.ViewModels.Members;
+using MVC.ViewModels.Memberships;
 
 namespace MVC.Profiles
 {
@@ -10,8 +11,9 @@ namespace MVC.Profiles
         public MappingProfile()
         {
             MapMember();
+            MapMembership();
         }
-       private void MapMember()
+        private void MapMember()
         {
             // From Member To MemberViewModel
             CreateMap<Member, MemberViewModel>()
@@ -34,13 +36,13 @@ namespace MVC.Profiles
                     City = s.City
                 }));
             CreateMap<Member, UpdateMemberViewModel>()
-                .ForMember(d=>d.BuildingNumber,o=>o.MapFrom(s=>s.Address.BuildingNumber))
-                .ForMember(d=>d.Street,o=>o.MapFrom(s=>s.Address.Street))
-                .ForMember(d=>d.City,o=>o.MapFrom(s=>s.Address.City));
+                .ForMember(d => d.BuildingNumber, o => o.MapFrom(s => s.Address.BuildingNumber))
+                .ForMember(d => d.Street, o => o.MapFrom(s => s.Address.Street))
+                .ForMember(d => d.City, o => o.MapFrom(s => s.Address.City));
 
             // From UpdateMemberViewModel To Member
             CreateMap<UpdateMemberViewModel, Member>()
-                .ForMember(d=>d.Name, o=>o.Ignore())
+                .ForMember(d => d.Name, o => o.Ignore())
                 .AfterMap((src, dest) =>
                 {
                     dest.Address.BuildingNumber = src.BuildingNumber;
@@ -48,6 +50,15 @@ namespace MVC.Profiles
                     dest.Address.City = src.City;
                     dest.UpdatedAt = DateTime.Now;
                 });
+        }
+        private void MapMembership()
+        {
+            CreateMap<MemberShip, MembershipViewModel>()
+                .ForMember(d => d.MemberName, o => o.MapFrom(s => s.Member.Name))
+                .ForMember(d => d.PlanName, o => o.MapFrom(s => s.Plan.Name));
+               
+
+
         }
     }
 }
