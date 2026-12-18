@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using MVC.Models;
+using MVC.Services.Interfaces;
 using System.Diagnostics;
 
 namespace MVC.Controllers
@@ -7,19 +8,23 @@ namespace MVC.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly IAnalyticsService _analyticsService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger , IAnalyticsService analyticsService )
         {
             _logger = logger;
+            _analyticsService = analyticsService;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            return View();
+            var data = await _analyticsService.GetData(ct);
+            return View(data);
         }
 
         public IActionResult Privacy()
         {
+
             return View();
         }
 

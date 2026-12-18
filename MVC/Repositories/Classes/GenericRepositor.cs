@@ -23,6 +23,10 @@ namespace MVC.Repositories.Classes
         public Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct = default)
         => _Set.AnyAsync(predicate, ct);
 
+        public async Task<int> CountAsync(Expression<Func<TEntity, bool>>? expression = null, CancellationToken ct = default)
+       => expression is null ? await _Set.CountAsync(ct) : await _Set.CountAsync(expression, ct);
+        
+
         public async Task<int> DeleteAsync(TEntity entity, CancellationToken ct = default)
         {
             _Set.Remove(entity);

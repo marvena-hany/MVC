@@ -32,6 +32,7 @@ namespace MVC
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddAutoMapper(config => { config.AddProfile<MappingProfile>(); });
+            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>() ;
             #endregion
 
 
