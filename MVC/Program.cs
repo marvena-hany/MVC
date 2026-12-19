@@ -7,13 +7,15 @@ using MVC.Repositories.Classes;
 using MVC.Repositories.Interfaces;
 using MVC.Services.Classess;
 using MVC.Services.Interfaces;
+using GymManagement;
+using MVC.DataSeeding;
 
 
 namespace MVC
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -49,7 +51,7 @@ namespace MVC
 
 
             var app = builder.Build();
-
+            await app.MigrateAndSeedAsync();
           
             if (!app.Environment.IsDevelopment())
             {
