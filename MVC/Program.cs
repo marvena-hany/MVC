@@ -1,11 +1,13 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MVC.Contexts;
+using MVC.Entites.Identity;
 using MVC.Profiles;
 using MVC.Repositories.Classes;
 using MVC.Repositories.Interfaces;
 using MVC.Services.Classess;
 using MVC.Services.Interfaces;
-using MVC.Profiles;
+
 
 namespace MVC
 {
@@ -18,6 +20,15 @@ namespace MVC
            
             builder.Services.AddControllersWithViews();
 
+            #region Identity
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            {
+                options.User.RequireUniqueEmail= true;
+               
+            }).AddEntityFrameworkStores<GymDbContext>()
+               .AddDefaultTokenProviders();
+
+            #endregion
             #region Services
             builder.Services.AddDbContext<GymDbContext>(options =>
             {

@@ -1,9 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using MVC.Entites.Identity;
+using Microsoft.EntityFrameworkCore;
 using MVC.Entites;
 using System.Reflection;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 namespace MVC.Contexts
 {
-    public class GymDbContext: DbContext
+    public class GymDbContext: IdentityDbContext<ApplicationUser>
     {
         public  GymDbContext(DbContextOptions<GymDbContext> options):base(options)
         { 
@@ -17,6 +19,7 @@ namespace MVC.Contexts
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+            base.OnModelCreating(modelBuilder);
         }
         #region DbSet
         public DbSet<Trainer> Trainers { get; set; }
