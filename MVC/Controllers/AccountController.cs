@@ -1,8 +1,12 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using MVC.Entites.Identity;
+using MVC.MailHelpers;
 using MVC.ViewModels.AccountViewModels;
+using MVC.Services.Interfaces;
+
 
 namespace MVC.Controllers
 {
@@ -10,11 +14,13 @@ namespace MVC.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly IMailService _mailService;
 
-        public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+        public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager,IMailService mailService)
         {
-           _userManager = userManager;
-           _signInManager = signInManager;
+            _userManager = userManager;
+            _signInManager = signInManager;
+           _mailService = mailService;
         }
 
         #region Login
@@ -35,25 +41,63 @@ namespace MVC.Controllers
                 ModelState.AddModelError("", "Invalid login attempt.");
                 return View(model);
             }
-                var result = await _signInManager.PasswordSignInAsync
-                    (user, model.Password, model.RememberMe,lockoutOnFailure: true);
-                if (result.Succeeded)
-                {
-                    return RedirectToAction("Index", "Home");
-                }
-                if (result.IsLockedOut)
-                {
-                    ModelState.AddModelError("", "Your account is locked out.");
-                    return View(model);
-                }
-                
-                    ModelState.AddModelError("", "Invalid login attempt.");
+            var result = await _signInManager.PasswordSignInAsync
+                (user, model.Password, model.RememberMe, lockoutOnFailure: true);
+            if (result.Succeeded)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+            if (result.IsLockedOut)
+            {
+                ModelState.AddModelError("", "Your account is locked out.");
                 return View(model);
             }
 
+            ModelState.AddModelError("", "Invalid login attempt.");
+            return View(model);
+        }
+
+        
+        #endregion
+        #region Logout
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            await _signInManager.SignOutAsync();
+            return RedirectToAction(nameof(Login));
         }
         #endregion
+        #region forgot password
+        [HttpGet, AllowAnonymous]
+        public IActionResult ForgetPassword() => View();
+
+        [HttpPost, ValidateAntiForgeryToken, AllowAnonymous]
+        public async Task<IActionResult> ForgetPassword(ForgetPasswordViewModel model)
+        {
+            if (!ModelState.IsValid) return View(model);
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user is not null)
+            {
+                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                var resetLink = Url.Action("ResetPassword", "Account",
+                    new { email = model.Email, token }, Request.Scheme);
+                // MailService
+                await _mailService.SendEmail(new Email
+
+                {
+                    To = model.Email,
+                    Subject = "Reset Your Password",
+                    Body = EmailTemplates.ResetPassword(user.FirstName, resetLink)
+                });
+            }
+            return RedirectToAction(nameof(CheckYourInbox));
+        }
+        [HttpGet, AllowAnonymous]
+        public IActionResult CheckYourInbox() => View();
+
+        #endregion
     }
+}
 
 
 

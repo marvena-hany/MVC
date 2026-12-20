@@ -9,6 +9,7 @@ using MVC.Services.Classess;
 using MVC.Services.Interfaces;
 using GymManagement;
 using MVC.DataSeeding;
+using MVC.MailHelpers;
 
 
 namespace MVC
@@ -35,6 +36,7 @@ namespace MVC
 
             #endregion
             #region Services
+            builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 
@@ -49,6 +51,7 @@ namespace MVC
             builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddAutoMapper(config => { config.AddProfile<MappingProfile>(); });
             builder.Services.AddScoped<IAnalyticsService, AnalyticsService>() ;
+            builder.Services.AddScoped<IMailService, MailService>();
             #endregion
 
 

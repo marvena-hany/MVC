@@ -1,4 +1,9 @@
-﻿@{
+﻿@using MVC.Entites.Identity
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     string Active(string name) => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase) ? "active" : "";
 }
@@ -63,7 +68,20 @@
                 </div>
                 <div class="topbar-right">
                     <span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd, d MMM yyyy")</span>
+
+                    <div class="user-chip">
+                        <span class="avatar">F</span>
+                        <div class="user-meta">
+                            <span class="user-name">FrontDesk</span>
+                            <span class="user-role">Admin</span>
+                        </div>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Logout</button>
+                        </form>
+                    </div>
                 </div>
+
             </div>
 
             <main role="main" class="content">
