@@ -16,11 +16,11 @@ namespace MVC.Controllers
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly IMailService _mailService;
 
-        public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager,IMailService mailService)
+        public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, IMailService mailService)
         {
             _userManager = userManager;
             _signInManager = signInManager;
-           _mailService = mailService;
+            _mailService = mailService;
         }
 
         #region Login
@@ -57,7 +57,7 @@ namespace MVC.Controllers
             return View(model);
         }
 
-        
+
         #endregion
         #region Logout
         [HttpPost, ValidateAntiForgeryToken]
@@ -96,6 +96,37 @@ namespace MVC.Controllers
         public IActionResult CheckYourInbox() => View();
 
         #endregion
+        #region ResetPassword
+        [HttpGet, AllowAnonymous]
+        public IActionResult ResetPassword(string email, string token)
+        {
+            if (email is null || token is null) return BadRequest();
+            return View(new ResetPasswordViewModel { Email = email, Token = token });
+        }
+
+        [HttpPost, ValidateAntiForgeryToken, AllowAnonymous]
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user is null) return RedirectToAction(nameof(Login));
+            var result = await _userManager.ResetPasswordAsync(user, model.Token, model.NewPassword);
+            if (result.Succeeded)
+            {
+                TempData["SuccessMessadge"] = "Password Changed - Please login";
+                return RedirectToAction(nameof(Login));
+            }
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+            return View(model);
+        }
+        #endregion
+        [HttpGet, AllowAnonymous]
+        public IActionResult AccessDenied() => View();
     }
 }
 
